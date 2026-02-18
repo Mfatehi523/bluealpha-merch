@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>BlueAlpha × Merch.io</title>
+<style>
+  :root{
+    --bg0:#070A10;
+    --bg1:#0B1020;
+    --panel: rgba(255,255,255,0.04);
+    --panel2: rgba(255,255,255,0.06);
+    --text:#ffffff;
+    --muted: rgba(255,255,255,0.72);
+    --muted2: rgba(255,255,255,0.55);
+    --accent:#4da3ff;
+    --line: rgba(255,255,255,0.10);
+  }
+
+  * { box-sizing: border-box; }
+  body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    color:var(--text);
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "SF Pro Display", "Helvetica Neue", Arial, sans-serif;
+    background:
+      radial-gradient(1200px 600px at 20% 15%, rgba(77,163,255,0.18), transparent 55%),
+      radial-gradient(900px 500px at 80% 25%, rgba(120,95,255,0.16), transparent 55%),
+      radial-gradient(900px 700px at 50% 100%, rgba(0,255,198,0.06), transparent 60%),
+      linear-gradient(180deg, var(--bg0), var(--bg1));
+  }
+
+  .frame{
+    width:min(1120px, 92vw);
+    height:min(640px, 78vh);
+    margin: auto;
+    position: relative;
+    display:flex;
+    align-items: stretch;
+  }
+
+  .deck{
+    width:100%;
+    height:100%;
+    border:1px solid var(--line);
+    background: linear-gradient(180deg, var(--panel), rgba(255,255,255,0.02));
+    border-radius: 24px;
+    box-shadow:
+      0 20px 80px rgba(0,0,0,0.45),
+      inset 0 1px 0 rgba(255,255,255,0.06);
+    overflow:hidden;
+    position: relative;
+  }
+
+  .slides{
+    height:100%;
+    position: relative;
+  }
+
+  .slide{
+    position:absolute;
+    inset:0;
+    padding: 56px 72px 64px 72px;
+    display:flex;
+    flex-direction: column;
+    gap: 22px;
+    opacity:0;
+    transform: translateY(10px);
+    transition: opacity 400ms ease, transform 450ms ease;
+    pointer-events:none;
+  }
+
+  .slide.active{
+    opacity:1;
+    transform: translateY(0);
+    pointer-events:auto;
+  }
+
+  .kicker{
+    font-size: 14px;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--muted2);
+  }
+
+  h1{
+    margin:0;
+    font-size: 54px;
+    line-height: 1.05;
+    letter-spacing: -0.03em;
+  }
+
+  h2{
+    margin:0;
+    font-size: 36px;
+    line-height: 1.15;
+    letter-spacing: -0.02em;
+    color: var(--text);
+  }
+
+  .accent{ color: var(--accent); }
+
+  .sub{
+    margin:0;
+    font-size: 20px;
+    line-height: 1.5;
+    color: var(--muted);
+    max-width: 860px;
+  }
+
+  ul{
+    margin: 8px 0 0 0;
+    padding-left: 18px;
+    max-width: 860px;
+  }
+  li{
+    font-size: 22px;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 10px 0;
+  }
+
+  .pillrow{
+    display:flex;
+    gap:10px;
+    flex-wrap: wrap;
+    margin-top: 4px;
+  }
+  .pill{
+    padding: 8px 12px;
+    border:1px solid var(--line);
+    border-radius: 999px;
+    background: rgba(255,255,255,0.03);
+    color: var(--muted);
+    font-size: 14px;
+  }
+
+  .divider{
+    height:1px;
+    background: var(--line);
+    margin: 8px 0 0 0;
+    width: 100%;
+  }
+
+  .logoRow{
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 12px;
+  }
+  .logoWrap{
+    display:flex;
+    align-items:center;
+    gap: 14px;
+    padding: 10px 14px;
+    border:1px solid var(--line);
+    background: rgba(255,255,255,0.03);
+    border-radius: 16px;
+  }
+  .logoRow img{
+    height: 44px;
+    width:auto;
+    display:block;
+    filter: drop-shadow(0 6px 18px rgba(0,0,0,0.35));
+  }
+  .xmark{
+    color: var(--muted2);
+    font-weight: 600;
+    font-size: 14px;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+  }
+
+  .twocol{
+    display:grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 28px;
+    align-items: start;
+    margin-top: 4px;
+  }
+  .card{
+    border:1px solid var(--line);
+    background: linear-gradient(180deg, var(--panel2), rgba(255,255,255,0.02));
+    border-radius: 18px;
+    padding: 18px 18px;
+  }
+  .card h3{
+    margin: 0 0 8px 0;
+    font-size: 18px;
+    letter-spacing: -0.01em;
+    color: rgba(255,255,255,0.92);
+  }
+  .card p{
+    margin:0;
+    font-size: 16px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  .tiny{
+    font-size: 14px;
+    color: var(--muted2);
+    margin-top: 12px;
+  }
+
+  .hud{
+    position:absolute;
+    left:0; right:0; bottom:0;
+    padding: 14px 18px;
+    display:flex;
+    align-items:center;
+    justify-content: space-between;
+    gap: 10px;
+    border-top:1px solid var(--line);
+    background: linear-gradient(180deg, rgba(10,14,22,0.0), rgba(10,14,22,0.45));
+    backdrop-filter: blur(8px);
+  }
+
+  .progress{
+    height: 6px;
+    width: 220px;
+    border-radius: 999px;
+    background: rgba(255,255,255,0.08);
+    overflow:hidden;
+    border: 1px solid rgba(255,255,255,0.06);
+  }
+  .bar{
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, rgba(77,163,255,0.95), rgba(120,95,255,0.85));
+    border-radius: 999px;
+    transition: width 300ms ease;
+  }
+
+  .counter{
+    font-size: 14px;
+    color: var(--muted2);
+    letter-spacing: 0.06em;
+  }
+
+  .hint{
+    font-size: 14px;
+    color: var(--muted2);
+  }
+
+  /* VCF button */
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    padding: 12px 16px;
+    border-radius: 14px;
+    border: 1px solid rgba(255,255,255,0.14);
+    background: linear-gradient(90deg, rgba(77,163,255,0.95), rgba(120,95,255,0.85));
+    color: #fff;
+    text-decoration:none;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    width: fit-content;
+    box-shadow: 0 16px 40px rgba(0,0,0,0.35);
+    margin-top: 8px;
+  }
+  .btn:active{ transform: translateY(1px); }
+
+  .btnNote{
+    font-size: 14px;
+    color: var(--muted2);
+    margin-top: -10px;
+  }
+</style>
+</head>
+
+<body>
+  <div class="frame">
+    <div class="deck" id="deck">
+      <div class="slides" id="slides">
+
+        <!-- 1 COVER -->
+        <section class="slide active">
+          <div class="logoRow">
+            <div class="logoWrap">
+              <img src="bluealphalabs_logo.jpeg" alt="BlueAlpha logo" />
+              <div class="xmark">×</div>
+              <img src="merch_logo.png" alt="Merch.io logo" />
+            </div>
+            <div class="pill">Meeting Deck</div>
+          </div>
+
+          <div class="kicker">BlueAlpha AI</div>
+          <h1>Branded kits that feel <span class="accent">premium</span> and scale cleanly.</h1>
+          <p class="sub">Merch.io runs end-to-end execution across sourcing, production, quality control, kitting, and fulfillment, so your team stays focused.</p>
+
+          <div class="pillrow">
+            <div class="pill">Onboarding</div>
+            <div class="pill">Client gifting</div>
+            <div class="pill">Conferences</div>
+            <div class="pill">Remote teams</div>
+          </div>
+
+          <!-- Button on first page -->
+          <a class="btn" href="merch-guy.vcf" download>Save as “Merch Guy (Mohammed)”</a>
+          <div class="btnNote">Downloads a contact card you can add in one tap.</div>
+        </section>
+
+        <!-- 2 WHY -->
+        <section class="slide">
+          <div class="kicker">Why it matters</div>
+          <h2>Merch as infrastructure, not swag.</h2>
+          <ul>
+            <li>Onboarding that reinforces culture from day one</li>
+            <li>Investor and client gifting that reflects brand quality</li>
+            <li>Conference presence that stands out in crowded rooms</li>
+            <li>Consistency across distributed teams and timelines</li>
+          </ul>
+        </section>
+
+        <!-- 3 FIT -->
+        <section class="slide">
+          <div class="kicker">Built for scaling teams</div>
+          <h2>Fast execution, low coordination.</h2>
+          <p class="sub">AI teams move fast. Merch should not create overhead.</p>
+          <div class="twocol">
+            <div>
+              <ul>
+                <li>One point of contact, full lifecycle ownership</li>
+                <li>Clear timelines and fewer moving parts</li>
+                <li>QC-driven approach to reduce avoidable errors</li>
+                <li>Brand consistency across vendors and runs</li>
+              </ul>
+            </div>
+            <div class="card">
+              <h3>What you avoid</h3>
+              <p>Chasing vendors, managing exceptions, fixing print issues, last-minute shipping chaos, and inconsistent quality from run to run.</p>
+              <div class="tiny">Designed for speed and reliability.</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- 4 PROCESS -->
+        <section class="slide">
+          <div class="kicker">How we run it</div>
+          <h2>End-to-end execution.</h2>
+          <p class="sub"><span class="accent">Design</span> → Sourcing → Production → QC → Kitting → Fulfillment</p>
+          <div class="divider"></div>
+          <p class="sub">You align on the outcome. We manage the details behind it.</p>
+        </section>
+
+        <!-- 5 CASE -->
+        <section class="slide">
+          <div class="kicker">Proof of execution</div>
+          <h2>Case study: Delve campaign.</h2>
+          <ul>
+            <li>Managed sourcing, production oversight, and fulfillment end to end</li>
+            <li>Kept quality consistent across the full run</li>
+            <li>Delivered a clean experience with minimal client lift</li>
+          </ul>
+          <p class="sub">Happy to share photos, specs, and what we learned about what performs best.</p>
+        </section>
+
+        <!-- 6 CONCEPTS -->
+        <section class="slide">
+          <div class="kicker">What this could look like</div>
+          <h2>BlueAlpha kit concepts.</h2>
+
+          <div class="twocol">
+            <div class="card">
+              <h3>Engineer onboarding</h3>
+              <p>Premium hoodie, desk mat, laser bottle, and a simple welcome insert.</p>
+            </div>
+            <div class="card">
+              <h3>Investor or client kit</h3>
+              <p>Minimal notebook, metal pen, custom packaging, and a short note.</p>
+            </div>
+          </div>
+
+          <div class="twocol">
+            <div class="card">
+              <h3>Conference pack</h3>
+              <p>Lightweight tee, die-cut stickers, tote, and optional badge accessory.</p>
+            </div>
+            <div class="card">
+              <h3>Custom desk kit</h3>
+              <p>Desk mat, cable pouch, and a small branded detail that feels unique.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- 7 QUALITY -->
+        <section class="slide">
+          <div class="kicker">Standards</div>
+          <h2>Quality and control.</h2>
+          <ul>
+            <li>Screen print, embroidery, and laser engraving</li>
+            <li>Structured QC before anything ships</li>
+            <li>Reliable vendor network for repeatable results</li>
+            <li>Fast turnaround when timelines matter</li>
+          </ul>
+        </section>
+
+        <!-- 8 NEXT -->
+        <section class="slide">
+          <div class="kicker">Close</div>
+          <h2>Next steps.</h2>
+          <ul>
+            <li>Confirm the primary use case (onboarding, gifting, conference)</li>
+            <li>Align on rough budget range and quantity</li>
+            <li>Share brand assets and any do’s and don’ts</li>
+            <li>First mockups delivered in 48–72 hours</li>
+          </ul>
+          <p class="sub">Simple process. Clean execution. Premium result.</p>
+        </section>
+
+      </div>
+
+      <div class="hud">
+        <div class="progress" aria-hidden="true"><div class="bar" id="bar"></div></div>
+        <div class="counter" id="counter">01 / 08</div>
+        <div class="hint">Click or use ← → (space works too)</div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const slides = Array.from(document.querySelectorAll(".slide"));
+  const counter = document.getElementById("counter");
+  const bar = document.getElementById("bar");
+  const deck = document.getElementById("deck");
+
+  let i = 0;
+
+  function show(idx){
+    slides[i].classList.remove("active");
+    i = (idx + slides.length) % slides.length;
+    slides[i].classList.add("active");
+
+    const shown = String(i+1).padStart(2,"0");
+    const total = String(slides.length).padStart(2,"0");
+    counter.textContent = `${shown} / ${total}`;
+
+    const pct = ((i+1) / slides.length) * 100;
+    bar.style.width = pct + "%";
+  }
+
+  function next(){ show(i+1); }
+  function prev(){ show(i-1); }
+
+  // Click to advance, but don't hijack clicks on the download button
+  deck.addEventListener("click", (e) => {
+    if (e.target.closest("a")) return;
+    next();
+  });
+
+  window.addEventListener("keydown", (e) => {
+    if (e.key === "ArrowRight" || e.key === " " || e.key === "Enter") { e.preventDefault(); next(); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); prev(); }
+  });
+</script>
+</body>
+</html>
